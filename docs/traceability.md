@@ -24,4 +24,4 @@ Implementation: Done = written here; Manual = must be set in Bolna or done by ha
 | R18 | Brief | Median and worst latency, cost per call | one_pager, deck | - | Placeholders | Not measured |
 | R19 | Brief | Architecture diagram, clean repo, setup | architecture/, README | - | Done | - |
 | R20 | Guide | Agent ID, call link, API key, Claude history | submission form | - | Manual | Not done |
-| R21 | Guide | Public GitHub repo | GitHub | - | Pending push | - |
+| R21 | Guide | Public GitHub repo | GitHub | - | Done | Public repo created |

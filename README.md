@@ -1,7 +1,9 @@
 # Acko Motor Claims Voice AI
 Mesa School academic case study. Mock API and data. Not affiliated with or endorsed by ACKO.
 
-## Problem and product
+Demo site: https://adityaharsh06.github.io/acko-claims-voice-ai/
+
+ and product
 An inbound voice agent (English, Hindi) that verifies a policyholder, files a motor claim or reads its status, and transfers to a human for injury, dispute or failed checks.
 
 ## Layout

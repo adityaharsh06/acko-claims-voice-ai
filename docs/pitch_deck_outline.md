@@ -1,4 +1,4 @@
-# Pitch deck (editable file: pitch_deck.pptx)
+# Pitch deck (editable file shared by link in the submission form)
 1 Title
 2 Problem
 3 Why voice AI, why now

@@ -1,10 +1,30 @@
 {
-  "_note": "Recommended values, not an export of the live agent. Update to match what you actually select.",
+  "_note": "As reported by the student from Bolna on 23 Dec 2026; not exported from the agent.",
   "agent_name": "Acko Motor Claims",
-  "languages": ["en", "hi"],
-  "llm": {"model": "a small fast model with function calling from your Standard or Value list", "temperature": 0.2},
-  "transcriber": {"preferred": "Sarvam or Deepgram", "keywords": ["ACKO","POL","CLM","policy","claim","surveyor","collision","bumper","windscreen","registration certificate","RC copy","FNOL","theft","flood","fire","Kavita","Suresh","Mohan"]},
-  "voice": {"preferred": "Indian voice for English and Hindi"},
-  "interruptions": true,
-  "tools": ["verify_policy", "get_claim_status", "file_claim", "transfer_call"]
+  "languages": [
+    "en",
+    "hi"
+  ],
+  "voice_engine": "cascaded",
+  "llm": {
+    "provider": "OpenAI",
+    "model": "gpt-4.1-mini",
+    "temperature": 0.1,
+    "max_tokens": 250
+  },
+  "transcriber": {
+    "provider": "Sarvam",
+    "model": "saaras v3"
+  },
+  "voice": {
+    "provider": "ElevenLabs",
+    "model": "eleven turbo v2.5",
+    "english_voice": "Raju"
+  },
+  "tools": [
+    "verify_policy",
+    "get_claim_status",
+    "file_claim",
+    "transfer_call"
+  ]
 }

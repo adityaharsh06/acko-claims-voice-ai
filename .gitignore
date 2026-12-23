@@ -6,3 +6,4 @@ tools-local/
 node_modules/
 .vercel/
 .claude/
+docs/pitch_deck*.pptx

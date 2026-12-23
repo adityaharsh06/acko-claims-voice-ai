@@ -17,8 +17,8 @@ Implementation: Done = written here; Manual = must be set in Bolna or done by ha
 | R11 | Brief | Failure line per tool | prompt | T16 | Done | Not run |
 | R12 | Brief | Telegram or email action | none | - | Not implemented | Blocked: no endpoint supplied |
 | R13 | Brief | Third language (SecureShield hard) | none | - | Excluded by choice | Needs instructor confirmation |
-| R14 | Case 17-19 | 17 scenarios | evals/, site | T01-T17 | Done | Not run |
-| R15 | Brief | 10+ real test calls, pass/fail | evals/test_results.csv | - | Manual | Not run |
+| R14 | Case 17-19 | 17 scenarios | evals/, site | T01-T17 | Done | 3 provisional passes, 14 not run |
+| R15 | Brief | 10+ real test calls, pass/fail | evals/test_results.csv | - | Manual | Partial: two calls, 7 observed checks, references pending |
 | R16 | Case 23-24, Guide | 10-slide deck | docs/ | - | Done, placeholders | Needs measurements, name |
 | R17 | Case 24 | 60-second recording | - | - | Manual | Not done |
 | R18 | Brief | Median and worst latency, cost per call | one_pager, deck | - | Placeholders | Not measured |

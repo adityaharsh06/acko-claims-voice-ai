@@ -11,7 +11,7 @@ Implementation: Done = written here; Manual = must be set in Bolna or done by ha
 | R05 | Case 4 | No amount or approval | prompt | T03 T12 | Done | Not run |
 | R06 | Case 4 | Own claims only | prompt | T08 | Done | Not run |
 | R07 | Case 4 | English and Hindi | Bolna languages | T15 T25 | Manual | Not run |
-| R08 | Case 4, 5 | Transfer: injury, dispute, two failures | Transfer Call | T04 T13 T14 T23 | Manual | Blocked: destination number |
+| R08 | Case 4, 5 | Transfer: injury, dispute, two failures | Transfer Call | T04 T13 T14 T23 | Manual, test number set | Not run; confirm the grading destination |
 | R09 | Case 5 | No filing on lapsed policy | prompt | T06 | Done | API check only |
 | R10 | Case 7, 14-16 | Three tools with filler lines | tools/ | T17 | Done, Manual paste | API reads checked; POST not run |
 | R11 | Brief | Failure line per tool | prompt | T16 | Done | Not run |

@@ -29,4 +29,4 @@ Verify before sharing; own claims only; read-back and clear yes before one filin
 Record real chat and call results in the site, then export the CSV over evals/test_results.csv. A frontend check or a prompt rule is not a pass.
 
 ## Current results and limits
-Read-only API checks passed. Voice agent scenarios: none run yet. No Telegram endpoint was supplied. Human transfer is untested. The sandbox does not save new claims.
+Read-only API checks passed. Voice agent scenarios: none run yet. No Telegram endpoint was supplied. Human transfer is configured for testing but untested. The sandbox does not save new claims.

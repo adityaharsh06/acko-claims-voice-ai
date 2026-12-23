@@ -30,3 +30,13 @@ Record real chat and call results in the site, then export the CSV over evals/te
 
 ## Current results and limits
 Read-only API checks passed. Voice agent: T01, T02 and T12 provisionally passed from two calls (call references pending); 22 scenarios not run. No Telegram endpoint was supplied. Human transfer is configured for testing but untested. The sandbox does not save new claims.
+
+## Final submission (23 December 2026)
+This section supersedes earlier statements about model settings and test status.
+- [Pitch deck PDF](https://adityaharsh06.github.io/acko-claims-voice-ai/submission/ACKO_pitch_deck.pdf) and [PPTX](https://adityaharsh06.github.io/acko-claims-voice-ai/submission/ACKO_pitch_deck.pptx)
+- [One-page note](docs/one_pager.md)
+- [Actual test results](evals/actual_test_results.csv): 9 of 11 primary scenarios passed, 2 failed on human transfer
+- [60-second audio excerpt](https://adityaharsh06.github.io/acko-claims-voice-ai/submission/demo-60s.mp3), [full recording](https://adityaharsh06.github.io/acko-claims-voice-ai/submission/demo-full.mp3)
+- Speech to text: Deepgram Nova-3 (English); Hindi setting not verified
+- Known limitation: web-call human transfer fails (unsupported transfer provider freeswitch)
+- Latency not independently measured. Telegram not implemented.

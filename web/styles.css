@@ -14,13 +14,11 @@ nav a[aria-current]{color:#fff;font-weight:600}
 .pill-ind{position:absolute;left:0;right:0;top:0;height:0;background:var(--p);border-radius:10px}
 .disclaimer{margin-top:auto;font-size:12px;opacity:.7}
 .menu{display:none}
-.col{min-width:0}#callbox{padding:0 36px 40px;max-width:1120px}#callbox bolna-widget{display:block}
+.col{min-width:0}#agenthead{padding:32px 36px 0;max-width:1120px}main.after-head{padding-top:0}#callbox bolna-widget{display:block}
 main{padding:32px 36px;max-width:1120px;width:100%;outline:none}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .card{background:var(--w);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);min-width:0}
-.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:18px}
-.mic{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9a68f0,var(--p));display:grid;place-items:center}
-.mic svg{width:48px;height:48px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
+.hero{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:center;margin-top:18px}
 .btn{font:inherit;font-weight:600;border:1px solid var(--p);background:var(--p);color:#fff;border-radius:10px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.alt{background:#fff;color:var(--p)}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.sm{padding:6px 12px;font-size:13px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--lav);color:var(--deep);white-space:nowrap}
@@ -45,7 +43,7 @@ pre{white-space:pre-wrap;background:var(--lav);padding:12px;border-radius:10px;f
  .side{height:auto;position:sticky;z-index:5;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 16px;gap:8px}
  .menu{display:block;background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 12px}
  nav{display:none;width:100%}nav.open{display:flex}.disclaimer{width:100%;margin:0;font-size:11px}
- main{padding:20px 16px 24px}#callbox{padding:0 16px 90px}.hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+ main{padding:20px 16px 24px}#agenthead{padding:20px 16px 0}.hero{grid-template-columns:1fr;text-align:center}
  dl{grid-template-columns:1fr}h1{font-size:24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

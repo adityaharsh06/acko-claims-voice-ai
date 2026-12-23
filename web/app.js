@@ -38,21 +38,7 @@ function stats() {
 /* ---------- Pages ---------- */
 function agentPage() {
   const s = stats();
-  const state = !widgetReady() && !callUrl() ? 'Not Configured' : C.linkVerified ? 'Verified' : 'Ready to Test';
-  return `<h1 class="in">Acko Motor Claims Assistant</h1>
-  <p class="mute in">Report an accident, theft or flood damage, or check a claim, by voice.</p>
-  <section class="card hero in">
-    <div class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
-    <div>
-      <h3>Talk to the claims assistant <span class="tag ${state === 'Verified' ? 'Verified' : ''}">${state}</span></h3>
-      <p class="mute">English and Hindi. Your browser will ask for the microphone: choose Allow. If you blocked it, enable it from the address bar and reload.</p>
-      <p><span class="tag">English</span> <span class="tag">हिन्दी</span></p>
-      ${callUrl() ? `<a class="btn" href="${esc(callUrl())}" target="_blank" rel="noopener">Start a Call</a>`
-        : widgetReady() ? `<button class="btn" data-call>Start a Call</button><p class="mute">This takes you to the call card below.</p>`
-        : `<button class="btn" disabled>Start a Call</button><p class="mute">The agent link has not been added yet.</p>`}
-    </div>
-  </section>
-  <h2>What you can say</h2>
+  return `<h2>What you can say</h2>
   <div class="grid">
     <div class="card in"><h3>File a new claim</h3><p class="mute">"I've had an accident." Keep your policy number and date of birth ready, then tell us what happened and when.</p></div>
     <div class="card in"><h3>Check claim status</h3><p class="mute">"Where is my claim?" After verification you hear the status, next step and pending documents.</p></div>
@@ -208,13 +194,14 @@ function render() {
   nav.querySelectorAll('a').forEach(a => a.getAttribute('href') === '#' + key ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
   main.innerHTML = PAGES[key]();
-  document.getElementById('callbox').hidden = key !== 'agent' || !widgetReady();
+  document.getElementById('agenthead').hidden = key !== 'agent';
+  main.classList.toggle('after-head', key === 'agent');
   if (key === 'tests') drawList();
   ctx = window.gsap ? gsap.context(() => {}, main) : { add: f => f(), revert() {} };
   if (key === 'performance') drawRoi();
   if (motion()) ctx.add(() => {
     gsap.from('.in', { y: 10, opacity: 0, duration: .3, stagger: .04, clearProps: 'all' });
-    if (main.querySelector('.mic')) gsap.to('.mic', { scale: 1.05, duration: 1.8, repeat: -1, yoyo: true, ease: 'sine.inOut' }); // decorative idle only
+    if (key === 'agent') gsap.from('#agenthead > *', { y: 10, opacity: 0, duration: .3, stagger: .06, clearProps: 'all' });
   });
   main.querySelectorAll('.progress div').forEach(d => motion() ? ctx.add(() => gsap.to(d, { width: d.dataset.w + '%', duration: .4 })) : d.style.width = d.dataset.w + '%');
   moveIndicator(); window.scrollTo(0, 0);
@@ -228,7 +215,6 @@ main.addEventListener('click', e => {
   else if (b.dataset.step) { const v = visible(), i = v.findIndex(t => t.id === open), n = v[(i + +b.dataset.step + v.length) % v.length]; if (n && n.id !== open) { toggle(n.id); document.getElementById('c-' + n.id).scrollIntoView({ block: 'start' }); } }
   else if (b.dataset.scen) { roi = { ...SCEN[b.dataset.scen] }; document.querySelectorAll('#roi input').forEach(i => i.value = roi[i.name]); drawRoi(); }
   else if (b.id === 'csv') exportCsv();
-  else if ('call' in b.dataset) document.getElementById('callbox').scrollIntoView({ behavior: motion() ? 'smooth' : 'auto' });
 });
 main.addEventListener('input', e => {
   const t = e.target;
@@ -264,5 +250,9 @@ if (widgetReady()) { // official Bolna web widget (bolna.ai/docs, developer-reso
   document.getElementById('callbox').append(w);
   document.body.append(s);
 }
+const state = document.getElementById('agentstate');
+state.textContent = !widgetReady() ? 'Not Configured' : C.linkVerified ? 'Verified' : 'Ready to Test';
+if (C.linkVerified) state.classList.add('Verified');
+if (!widgetReady()) document.getElementById('callbox').textContent = 'The agent has not been connected yet.';
 render();
 })();

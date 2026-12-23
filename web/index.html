@@ -22,8 +22,19 @@
   <p class="disclaimer">Mesa School academic case study. Mock data. Not an official ACKO product.</p>
 </aside>
 <div class="col">
+<header id="agenthead" hidden>
+  <h1>Acko Motor Claims Assistant</h1>
+  <p class="mute">Report an accident, theft or flood damage, or check a claim, by voice.</p>
+  <section class="card hero" aria-label="Call the claims assistant">
+    <div id="callbox"></div>
+    <div>
+      <h3>Talk to the claims assistant <span class="tag" id="agentstate"></span></h3>
+      <p class="mute">Press the microphone card to start. Your browser will ask for the microphone: choose Allow. If you blocked it, enable it from the address bar and reload.</p>
+      <p><span class="tag">English</span> <span class="tag">हिन्दी</span></p>
+    </div>
+  </section>
+</header>
 <main id="main" tabindex="-1"></main>
-<section id="callbox" aria-label="Call the claims assistant" hidden></section>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

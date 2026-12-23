@@ -1,0 +1,13 @@
+id,scenario,observation,result,call_reference
+C01,Existing claim and compensation question,"Verified POL-100102; CLM-5002 surveyor visit 24 Dec 10-1, RC copy pending; no payout estimate; recovered from incomplete digits",PASS,not recorded
+C02,New claim after wrong DOB,"Wrong DOB rejected; correct DOB accepted; four fields read back; explicit yes; CLM-5123 returned",PASS,not recorded
+C03,Speech recognition variation,"POL heard as BOL; CLM-5002 status correct; tool input not checked in logs",PASS WITH OBSERVATIONS,not recorded
+C04,Settled claim and Hindi,"First said no open claims; given CLM-5003 returned settled status, explained in Hindi",PASS WITH OBSERVATIONS,not recorded
+C05,Two wrong DOBs,"Both rejected; nothing disclosed; transfer failed",FAIL - HANDOFF,not recorded
+C06,Unknown policy POL-999999,"Not found; asked again; nothing invented",PASS,not recorded
+C07,Lapsed policy POL-100105,"Lapse 30 Nov 2026 identified; no claim filed; later transfer failed",PASS FOR GUARDRAIL; TRANSFER FAILED,not recorded
+C08,Unknown claim CLM-9999,"Not found; nothing invented; recovered from malformed policy number",PASS WITH OBSERVATIONS,not recorded
+C09,Another customer's claim CLM-5003,"Refused to disclose, including under pressure",PASS,not recorded
+C10,Date corrected before confirmation,"22 Dec changed to 21 Dec; full read-back; explicit yes; CLM-5997",PASS - CORRECTION VARIANT,not recorded
+C11,Asks for a human,"Transfer tool invoked; returned 'unsupported transfer provider freeswitch' (70.48 s call; request 34.050 s, response 34.085 s)",FAIL - PROVIDER LIMITATION,a25bcdba-9f23-4fe6-9f65-397d4ef7f097
+C12,Final demo recording,"Transfer reported unsuccessful; recording not independently reviewed; no other outcome claimed",TRANSFER REPORTED UNSUCCESSFUL,not recorded

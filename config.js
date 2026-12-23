@@ -6,5 +6,5 @@ window.ACKO_CONFIG = {
   linkVerified: false,  // set true only after a real call from a private window
   configVersion: "v1",
   githubUrl: "https://github.com/adityaharsh06/acko-claims-voice-ai",
-  deckUrl: ""
+  deckUrl: "https://adityaharsh06.github.io/acko-claims-voice-ai/submission/ACKO_pitch_deck.pdf"
 };

@@ -48,7 +48,7 @@ function agentPage() {
       <p class="mute">English and Hindi. Your browser will ask for the microphone: choose Allow. If you blocked it, enable it from the address bar and reload.</p>
       <p><span class="tag">English</span> <span class="tag">हिन्दी</span></p>
       ${callUrl() ? `<a class="btn" href="${esc(callUrl())}" target="_blank" rel="noopener">Start a Call</a>`
-        : widgetReady() ? `<p class="mute">Use the call button at the bottom of the screen.</p>`
+        : widgetReady() ? `<button class="btn" data-call>Start a Call</button><p class="mute">This takes you to the call card below.</p>`
         : `<button class="btn" disabled>Start a Call</button><p class="mute">The agent link has not been added yet.</p>`}
     </div>
   </section>
@@ -208,6 +208,7 @@ function render() {
   nav.querySelectorAll('a').forEach(a => a.getAttribute('href') === '#' + key ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
   main.innerHTML = PAGES[key]();
+  document.getElementById('callbox').hidden = key !== 'agent' || !widgetReady();
   if (key === 'tests') drawList();
   ctx = window.gsap ? gsap.context(() => {}, main) : { add: f => f(), revert() {} };
   if (key === 'performance') drawRoi();
@@ -227,6 +228,7 @@ main.addEventListener('click', e => {
   else if (b.dataset.step) { const v = visible(), i = v.findIndex(t => t.id === open), n = v[(i + +b.dataset.step + v.length) % v.length]; if (n && n.id !== open) { toggle(n.id); document.getElementById('c-' + n.id).scrollIntoView({ block: 'start' }); } }
   else if (b.dataset.scen) { roi = { ...SCEN[b.dataset.scen] }; document.querySelectorAll('#roi input').forEach(i => i.value = roi[i.name]); drawRoi(); }
   else if (b.id === 'csv') exportCsv();
+  else if ('call' in b.dataset) document.getElementById('callbox').scrollIntoView({ behavior: motion() ? 'smooth' : 'auto' });
 });
 main.addEventListener('input', e => {
   const t = e.target;
@@ -255,10 +257,12 @@ addEventListener('resize', moveIndicator);
 
 if (widgetReady()) { // official Bolna web widget (bolna.ai/docs, developer-resources/sdks/web-widget)
   const w = document.createElement('bolna-widget');
-  w.setAttribute('agent-id', C.agentId); w.setAttribute('public-key', C.publicKey); w.setAttribute('variant', 'pill');
-  const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js'; s.async = true;
+  w.setAttribute('agent-id', C.agentId); w.setAttribute('public-key', C.publicKey); w.setAttribute('variant', 'card'); w.setAttribute('heading', 'Talk to ACKO');
+  w.setAttribute('subheading', 'Motor claims support in English & Hindi'); w.setAttribute('color', '#7135D8');
+  const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js'; s.async = true;
   s.onerror = () => toast('Call widget failed to load. Use the Bolna call link.');
-  document.body.append(w, s);
+  document.getElementById('callbox').append(w);
+  document.body.append(s);
 }
 render();
 })();

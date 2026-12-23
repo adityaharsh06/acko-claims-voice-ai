@@ -5,6 +5,6 @@ window.ACKO_CONFIG = {
   callLink: "",         // optional direct call or phone link
   linkVerified: false,  // set true only after a real call from a private window
   configVersion: "v1",
-  githubUrl: "",
-  deckUrl: ""
+  githubUrl: "https://github.com/adityaharsh06/acko-claims-voice-ai",
+  deckUrl: "https://github.com/adityaharsh06/acko-claims-voice-ai/blob/main/docs/pitch_deck.pptx"
 };
